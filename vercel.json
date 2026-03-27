@@ -1,0 +1,36 @@
+{
+    "version": 2,
+    "builds": [
+        {
+            "src": "server/src/index.ts",
+            "use": "@vercel/node",
+            "config": {
+                "zeroConfig": true
+            }
+        },
+        {
+            "src": "package.json",
+            "use": "@vercel/static-build",
+            "config": {
+                "distDir": "dist"
+            }
+        }
+    ],
+    "routes": [
+        {
+            "src": "/api/profile(/.*)?",
+            "dest": "server/src/index.ts"
+        },
+        {
+            "src": "/api/plan(/.*)?",
+            "dest": "server/src/index.ts"
+        },
+        {
+            "handle": "filesystem"
+        },
+        {
+            "src": "/.*",
+            "dest": "/index.html"
+        }
+    ]
+}
