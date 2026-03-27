@@ -1,73 +1,119 @@
-# React + TypeScript + Vite
+# 🏋️‍♂️ Gym AI – Personalized Workout Planner
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Gym AI is a personal full-stack project that generates customized workout plans using AI. It focuses on solving a real-world problem — creating structured fitness routines based on individual goals, constraints, and availability.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Overview
 
-## React Compiler
+This project was built to explore:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* AI-driven personalization
+* Prompt engineering for structured outputs
+* Full-stack TypeScript development
+* Real-world problem solving in fitness planning
 
-## Expanding the ESLint configuration
+Instead of static templates, the app dynamically generates workout plans tailored to each user.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## ✨ Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+* 🎯 **Goal-Based Planning**
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+  * Weight loss, muscle gain, strength building, etc.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+* 🏋️ **Equipment Awareness**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+  * Generates plans based on available equipment (dumbbells, machines, etc.)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+* ⚠️ **Injury Consideration**
+
+  * Avoids exercises based on user limitations
+
+* 📅 **Flexible Scheduling**
+
+  * Custom plans based on:
+
+    * Days per week
+    * Minutes per session
+
+* 🤖 **AI-Powered Plans**
+
+  * Uses OpenRouter (NVIDIA models) to generate structured workout routines
+
+* 🔁 **Regeneration**
+
+  * Generate multiple variations of workout plans instantly
+
+* 🎨 **Modern UI**
+
+  * Built with React and Tailwind CSS
+
+---
+
+## 🛠️ Tech Stack
+
+**Frontend**
+
+* React
+* Tailwind CSS
+* TypeScript
+
+**Backend**
+
+* Node.js
+* Prisma ORM
+* Neon DB (PostgreSQL)
+* TypeScript
+
+**AI**
+
+* OpenRouter (NVIDIA models)
+
+---
+
+## 🧠 How It Works
+
+1. User provides onboarding inputs (goal, equipment, injuries, schedule)
+2. Backend constructs a structured prompt
+3. AI model generates a detailed workout plan
+4. Plan is rendered on the frontend
+5. User can regenerate alternative plans anytime
+
+---
+
+## Photos
+
+<img width="1891" height="906" alt="front-one" src="https://github.com/user-attachments/assets/3dec33e7-788d-4f60-910d-d9146e523add" />
+# UI (shadcn+react+ tailwind)
+<img width="1887" height="891" alt="front-two" src="https://github.com/user-attachments/assets/8815307f-a1df-4413-8cf8-cb7930f9272e" />
+
+<img width="1918" height="907" alt="front-auth" src="https://github.com/user-attachments/assets/8cef0d2e-eba3-4a6e-ad9d-84667b04f48e" />
+# Auth(used Neon-Auth for easy and manageable authentication)
+<img width="1887" height="891" alt="front-two" src="https://github.com/user-attachments/assets/f8f4df98-e881-45d9-ae9f-5c69d6a7d54a" />
+<img width="1918" height="907" alt="front-auth" src="https://github.com/user-attachments/assets/1b05abba-6a4e-4f80-ac2d-4113f4623306" />
+
+<img width="1897" height="902" alt="onboard" src="https://github.com/user-attachments/assets/4956b64c-db19-4dcb-892a-41025ecf7e4a" />
+# Form(used react-hook-form and in-built(context-api) state management
+
+<img width="1885" height="882" alt="plan-one" src="https://github.com/user-attachments/assets/adf14add-2aa8-4321-8108-714598ce67d7" />
+# Created plan through openrouter api(used nvidia/nemotron-3-nano-30b-a3b:free model for pla creation)
+
+<img width="1880" height="917" alt="plan-two" src="https://github.com/user-attachments/assets/2b4db85f-4844-4b1f-b4b4-9748b11a799e" />
+# Prompt and schema generation was key to work here
+
+![Uploading plan-two.png…]()
+
+<img width="1887" height="902" alt="plan-three" src="https://github.com/user-attachments/assets/8c34d0e6-4379-4981-8bd3-107980342e39" />
+# More Plan Images
+
+
+## 👨‍💻 Author
+
+Karan Mehta
+Full-stack developer focused on building practical, AI-powered applications
+
+---
+
+⭐ Feel free to explore the code and share feedback!
